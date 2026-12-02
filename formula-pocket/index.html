@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公式口袋｜孩子寫數學想不起公式時自己查</title>
+<meta name="description" content="孩子寫作業一直問「這個面積怎麼算」？這一頁把小五上學期會用到的 16 個公式放在一起：先看圖、再看公式、最後看最容易錯的地方。可以直接給孩子用。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viviennelu712.github.io/formula-pocket/">
+<meta property="og:title" content="公式口袋｜孩子寫數學想不起公式時自己查">
+<meta property="og:description" content="小五上學期會用到的 16 個公式：先看圖、再看公式、最後看最容易錯的地方。可以直接給孩子用。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<!-- 公式口袋（公開版）。只有公式和做法，沒有任何孩子的資料。Vivian｜用 AI 陪孩子學習 -->
+<style>
+  :root {
+    --paper: #f7f4ec; --card: #fffdf7; --ink: #333e35; --muted: #6e756b;
+    --green: #46664e; --green-soft: #e3ecdf; --line: #dedfd3;
+    --warn: #a4472f; --warn-soft: #f8e9e2; --gold: #b98a1f; --gold-soft: #f6ecd0;
+    --shape: #cfe0cb; --label: #a4472f;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    color: var(--ink); background: var(--paper); font-synthesis: none;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-size: 19px; line-height: 1.65; background: var(--paper); }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #507359; outline-offset: 4px; }
+  .shell { max-width: 1160px; margin: auto; padding: 28px 40px 88px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .back { border: 1px solid var(--line); border-radius: 999px; padding: 9px 19px; min-height: 48px; display: inline-flex; align-items: center; }
+  .brand { font-size: 16px; color: var(--muted); letter-spacing: .07em; }
+  header.head { margin-top: 44px; }
+  .eyebrow { color: var(--muted); font-size: 16px; letter-spacing: .08em; margin: 0; }
+  h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.2; margin: 6px 0 10px; letter-spacing: .02em; text-wrap: balance; }
+  .lead { margin: 0; color: var(--muted); max-width: 34em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 26px; }
+  .chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 8px 18px; min-height: 48px; }
+  .chip[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+  .chip small { opacity: .75; margin-left: 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 22px 18px; }
+  .card h2 { font-size: 24px; margin: 0 0 4px; }
+  .card .tag { font-size: 14px; color: var(--muted); letter-spacing: .06em; }
+  .fig { margin: 12px 0 6px; }
+  .fig svg { display: block; width: 100%; height: auto; max-height: 190px; }
+  .formula { background: var(--green-soft); border-radius: 14px; padding: 12px 16px; margin: 10px 0 0; font-size: 21px; font-weight: 700; line-height: 1.5; color: #2f4a37; }
+  .formula > span { display: block; text-wrap: balance; }
+  .trap { background: var(--warn-soft); color: #7c3320; border-radius: 14px; padding: 10px 16px; margin: 10px 0 0; font-size: 17px; }
+  .trap b { letter-spacing: .04em; }
+  details { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; color: var(--green); font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "＋"; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--green); font-size: 16px; line-height: 1; }
+  details[open] summary::before { content: "－"; }
+  details p { margin: 6px 0 4px; font-size: 17.5px; }
+  details .ex { background: var(--gold-soft); border-radius: 12px; padding: 8px 14px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  details .ex b, details .bk b { color: var(--gold); margin-right: 6px; }
+  .frac { display: inline-flex; flex-direction: column; align-items: stretch; margin: 0 .12em; vertical-align: middle; text-align: center; font-size: .82em; line-height: 1.12; font-variant-numeric: tabular-nums; }
+  .frac > span { padding: 0 .16em; }
+  .frac > span:first-child { border-bottom: 1.5px solid currentColor; }
+  .foot { margin-top: 44px; color: var(--muted); font-size: 17px; border-top: 1px solid var(--line); padding-top: 18px; }
+  .empty { color: var(--muted); }
+  .foot p { margin: 0 0 10px; max-width: 40em; }
+  .vjoin { margin-top: 36px; background: #fffdf7; border: 1px solid var(--line); border-radius: 22px; padding: 24px 24px 26px; }
+  .vjoin h2 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; }
+  .vjoin p { margin: 0 0 16px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+  .vjoin a { display: inline-block; background: var(--green); color: #fff; border-radius: 999px; padding: 11px 22px; font-weight: 700; }
+  .vjoin a:hover { filter: brightness(.92); }
+  @media (max-width: 620px) {
+    .shell { padding: 20px 16px 72px; }
+    .grid { grid-template-columns: 1fr; }
+    .formula { font-size: 20px; }
+    .brand { font-size: 13px; letter-spacing: .02em; text-align: right; }
+    .back { padding: 8px 14px; font-size: 16px; white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: no-preference) { .chip { transition: background .15s, color .15s; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <a class="back" href="../">← 回 Vivian 首頁</a>
+    <span class="brand">Vivian｜用 AI 陪孩子學習</span>
+  </div>
+  <header class="head">
+    <p class="eyebrow">數學・五年級上學期</p>
+    <h1>公式口袋</h1>
+    <p class="lead">寫題目一下想不起來？在這裡找。先看圖，再看公式，最後看紅色那一格——那是最容易錯的地方。</p>
+  </header>
+  <nav class="chips" id="chips" aria-label="選一類"></nav>
+  <main class="grid" id="grid"></main>
+  <section class="foot" aria-label="給家長">
+    <p><b>給家長：</b>這一頁是我讓 AI 照我家孩子的課本做的，放在他的學習桌上，他寫作業想不起公式就自己來查。你可以直接把這一頁給孩子用。</p>
+    <p>單元編號（第八單元、第十單元）是照我家孩子的課本版本，你家的版本可能不一樣，公式本身是一樣的。</p>
+    <p>想做一份自己孩子年級的：把這一頁的網址貼給你用的 AI，跟它說「照這個樣子，幫我做一份＿年級的公式口袋。每一張卡要有圖、公式、最容易錯的地方、一個例子」。做出來的公式和例子，自己要對過一次課本。</p>
+  </section>
+  <footer class="vjoin" aria-label="陪跑">
+    <h2>想跟我一起，把這套做進你家？</h2>
+    <p>這一頁是其中一件。我在陪身邊的媽媽，從裝好工具開始，一起把 AI 用進每天的生活和孩子的學習。媽媽先會，再教孩子。</p>
+    <a href="../#join">看陪跑怎麼進行、先登記 →</a>
+  </footer>
+</div>
+
+<script>
+/* ════════════════ 資料區（要加公式只改這裡）════════════════ */
+const GROUPS = [
+  { key: "area", name: "面積和周長" },
+  { key: "sector", name: "扇形和角度" },
+  { key: "unit", name: "單位換算" },
+];
+
+// 畫圖用的小工具：圖形淡綠、線深色、標字紅褐色；高用虛線＋直角記號。
+const S = 'fill="#cfe0cb" stroke="#333e35" stroke-width="2.5" stroke-linejoin="round"';
+const D = 'stroke="#a4472f" stroke-width="2" stroke-dasharray="6 5" fill="none"';
+const T = 'font-size="17" font-weight="700" fill="#a4472f" text-anchor="middle"';
+const RA = (x, y, dx, dy) => `<polyline points="${x + dx},${y} ${x + dx},${y + dy} ${x},${y + dy}" fill="none" stroke="#a4472f" stroke-width="1.6"/>`;
+const svg = (label, inner) => `<svg viewBox="0 0 260 160" role="img" aria-label="${label}" font-family="-apple-system, PingFang TC, sans-serif">${inner}</svg>`;
+
+const FORMULAS = [
+  {
+    group: "area", name: "長方形", from: "三、四年級學過",
+    fig: svg("長方形，標出長和寬", `<rect x="40" y="32" width="180" height="92" ${S}/><text x="130" y="146" ${T}>長</text><text x="238" y="84" ${T}>寬</text>`),
+    formulas: ["面積 ＝ 長 × 寬", "周長 ＝ (長 ＋ 寬) × 2"],
+    trap: "周長是繞一圈有多長（公分）；面積是裡面鋪滿幾格（平方公分）。題目問哪一個，先圈起來。",
+    why: "一排可以排「長」那麼多格，一共有「寬」那麼多排，所以用乘的。",
+    example: "長 8、寬 5 公分 → 面積 8×5＝40 平方公分；周長 (8＋5)×2＝26 公分",
+    back: "知道周長 → 長＋寬＝周長÷2",
+  },
+  {
+    group: "area", name: "正方形", from: "三、四年級學過",
+    fig: svg("正方形，標出邊長", `<rect x="80" y="26" width="104" height="104" ${S}/><text x="132" y="150" ${T}>邊長</text><text x="212" y="84" ${T}>邊長</text>`),
+    formulas: ["面積 ＝ 邊長 × 邊長", "周長 ＝ 邊長 × 4"],
+    trap: "題目給面積時，面積不是邊長！要先找邊長。",
+    why: "正方形就是長和寬一樣長的長方形。",
+    example: "邊長 7 公分 → 面積 7×7＝49 平方公分；周長 7×4＝28 公分",
+    back: "知道面積求邊長 → 想「哪個數乘以自己等於它」（256＝16×16，邊長 16）",
+  },
+  {
+    group: "area", name: "平行四邊形", from: "五上 第八單元",
+    fig: svg("平行四邊形，標出底和高", `<polygon points="50,126 190,126 222,40 82,40" ${S}/><line x1="82" y1="40" x2="82" y2="126" ${D}/>${RA(82, 126, 11, -11)}<text x="120" y="148" ${T}>底</text><text x="98" y="88" ${T}>高</text>`),
+    formulas: ["面積 ＝ 底 × 高"],
+    trap: "高要跟底垂直（有直角記號那條）。斜斜的那條邊不是高！",
+    why: "從旁邊剪下一塊三角形，搬到另一邊，就拼成長方形。長方形的長＝底，寬＝高。",
+    example: "底 18、高 15 公分 → 18×15＝270 平方公分",
+    back: "知道面積 → 底＝面積÷高；高＝面積÷底。換另一條邊當底，高也要換成跟它垂直的那條。",
+  },
+  {
+    group: "area", name: "三角形", from: "五上 第八單元",
+    fig: svg("三角形，標出底和高", `<polygon points="46,126 214,126 150,34" ${S}/><line x1="150" y1="34" x2="150" y2="126" ${D}/>${RA(150, 126, 11, -11)}<text x="110" y="148" ${T}>底</text><text x="166" y="90" ${T}>高</text>`),
+    formulas: ["面積 ＝ 底 × 高 ÷ 2"],
+    trap: "最常忘記 ÷2。高一樣要跟底垂直；有時候高會畫在三角形外面。",
+    why: "兩個一模一樣的三角形，可以拼成一個平行四邊形。一個三角形就是它的一半。",
+    example: "底 12、高 7 公分 → 12×7÷2＝42 平方公分",
+    back: "知道面積 → 底＝面積×2÷高；高＝面積×2÷底（先 ×2 變回平行四邊形）",
+  },
+  {
+    group: "area", name: "梯形", from: "五上 第八單元",
+    fig: svg("梯形，標出上底、下底和高", `<polygon points="44,126 216,126 176,42 96,42" ${S}/><line x1="96" y1="42" x2="96" y2="126" ${D}/>${RA(96, 126, 11, -11)}<text x="136" y="30" ${T}>上底</text><text x="130" y="148" ${T}>下底</text><text x="112" y="90" ${T}>高</text>`),
+    formulas: ["面積 ＝ (上底 ＋ 下底) × 高 ÷ 2"],
+    trap: "要先加再乘，括號不能少；也別忘了 ÷2。上底、下底是互相平行的那兩條邊。",
+    why: "兩個一樣的梯形，一個倒過來拼在一起，變成平行四邊形。它的底就是「上底＋下底」。",
+    example: "上底 6、下底 10、高 4 公分 → (6＋10)×4÷2＝32 平方公分",
+    back: "知道面積 → 上底＋下底＝面積×2÷高",
+  },
+  {
+    group: "area", name: "菱形、箏形", from: "五上 第八單元",
+    fig: svg("菱形，畫出兩條對角線", `<polygon points="130,22 218,80 130,138 42,80" ${S}/><line x1="130" y1="22" x2="130" y2="138" ${D}/><line x1="42" y1="80" x2="218" y2="80" ${D}/>${RA(130, 80, 10, -10)}<text x="178" y="72" ${T} font-size="15">對角線</text><text x="106" y="118" ${T} font-size="15">對角線</text>`),
+    formulas: ["面積 ＝ 對角線 × 對角線 ÷ 2"],
+    trap: "用的是兩條對角線（中間交叉的那兩條），不是旁邊的邊長。",
+    why: "在外面框一個長方形，長和寬剛好是兩條對角線。菱形（箏形）只佔長方形的一半。",
+    example: "對角線 8 和 6 公分 → 8×6÷2＝24 平方公分",
+    back: "正方形的兩條對角線也互相垂直，所以正方形也可以用這個算。",
+  },
+  {
+    group: "area", name: "底一樣、高一樣", from: "五上 第八單元",
+    fig: svg("同一條底、頂點在同一條平行線上的兩個三角形", `<line x1="20" y1="38" x2="240" y2="38" stroke="#6e756b" stroke-width="1.6" stroke-dasharray="4 5"/><polygon points="60,126 170,126 90,38" ${S}/><polygon points="60,126 170,126 222,38" fill="#f6ecd0" fill-opacity=".8" stroke="#333e35" stroke-width="2.5" stroke-linejoin="round"/><text x="115" y="148" ${T}>同一條底</text><text x="46" y="30" ${T} font-size="15">平行</text>`),
+    formulas: ["底一樣、高一樣 → 面積一樣"],
+    trap: "形狀看起來歪歪的、不一樣，面積還是一樣大。不要被樣子騙了。",
+    why: "三角形面積只看底和高。頂點在跟底平行的線上怎麼移，高都不變。",
+    example: "兩個三角形底都是 10、高都是 6 公分 → 都是 10×6÷2＝30 平方公分",
+  },
+  {
+    group: "area", name: "塗色的部分", from: "五上 第八單元",
+    fig: svg("大長方形裡挖掉一個白色三角形", `<rect x="40" y="30" width="180" height="100" ${S}/><polygon points="70,130 190,130 130,56" fill="#fffdf7" stroke="#333e35" stroke-width="2.5" stroke-linejoin="round"/><text x="130" y="112" ${T} font-size="15">白色</text>`),
+    formulas: ["塗色 ＝ 全部 － 白色的", "或：切成幾塊，一塊一塊加"],
+    trap: "先看清楚題目問的是塗色還是白色。算完大的別忘了減。",
+    why: "奇怪的形狀沒有公式，但是可以變成「會算的形狀」相減或相加。",
+    example: "長方形 12×5＝60，白色三角形 8×5÷2＝20 → 塗色 60－20＝40 平方公分",
+  },
+  {
+    group: "sector", name: "扇形", from: "五上 第十單元",
+    fig: svg("扇形，標出圓心、半徑和弧", `<circle cx="130" cy="84" r="62" fill="none" stroke="#6e756b" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M130,84 L130,22 A62,62 0 0 1 183.7,115 Z" ${S}/><circle cx="130" cy="84" r="4" fill="#333e35"/><text x="104" y="92" ${T} font-size="15">圓心</text><text x="112" y="50" ${T} font-size="15">半徑</text><text x="166" y="118" ${T} font-size="15">半徑</text><text x="196" y="52" ${T} font-size="15">弧</text>`),
+    formulas: ["頂點在圓心", "兩條邊都是半徑", "外面那一邊是弧"],
+    trap: "超過半圓的也是扇形。尖角不在圓心、或兩條邊不一樣長，才不是扇形。",
+    why: "像一把打開的扇子：扇子的軸在圓心，兩根扇骨一樣長，就是半徑。",
+    example: "半圓是扇形（圓心角 180 度）；整個圓的圓心角是 360 度。",
+  },
+  {
+    group: "sector", name: "圓心角和幾分之幾圓", from: "五上 第十單元",
+    fig: svg("圓心角 60 度的扇形", `<circle cx="130" cy="84" r="62" fill="none" stroke="#6e756b" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M130,84 L130,22 A62,62 0 0 1 183.7,53 Z" ${S}/><path d="M130,62 A22,22 0 0 1 149,73" ${D}/><circle cx="130" cy="84" r="4" fill="#333e35"/><text x="150" y="58" ${T} font-size="15">60°</text><text x="130" y="158" ${T} font-size="15">一圈 360°</text>`),
+    formulas: ["幾分之幾圓 ＝ 圓心角 ÷ 360", "圓心角 ＝ 360 × 幾分之幾"],
+    trap: "分母是 360（一個圓的度數），不是 180，也不是 100。寫完要約分。",
+    why: "一個圓是 360 度。把它想成切成 360 小份，圓心角幾度就是拿了幾份。",
+    example: "60 度 → [[60/360]] ＝ [[1/6]] 圓；[[1/5]] 圓 → 360 × [[1/5]] ＝ 72 度",
+    back: "圖上沒寫角度的那一塊，用 360 減掉其他的。例：360 － 125 ＝ 235 度",
+  },
+  {
+    group: "sector", name: "常用的角度", from: "五上 第十單元",
+    formulas: ["半圓 ＝ 180 度", "[[1/4]] 圓 ＝ 90 度", "[[1/3]] 圓 ＝ 120 度", "[[1/6]] 圓 ＝ 60 度", "[[1/8]] 圓 ＝ 45 度", "[[1/12]] 圓 ＝ 30 度"],
+    trap: "[[1/3]] 圓不是 30 度！是 360 ÷ 3 ＝ 120 度。",
+    why: "都是 360 除以分母。記不起來就自己除一次。",
+    example: "[[3/8]] 圓 ＝ 45 × 3 ＝ 135 度",
+  },
+  {
+    group: "sector", name: "時鐘的角度", from: "五上 第十單元（學校補充）",
+    fig: svg("時鐘，一大格 30 度", `<circle cx="130" cy="82" r="64" fill="#fffdf7" stroke="#333e35" stroke-width="2.5"/><path d="M130,82 L130,18 A64,64 0 0 1 162,26.6 Z" ${S}/>${[...Array(12)].map((_, i) => { const a = (i + 1) * Math.PI / 6; return `<text x="${(130 + 50 * Math.sin(a)).toFixed(1)}" y="${(87 - 50 * Math.cos(a)).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="#333e35">${i + 1}</text>`; }).join('')}<circle cx="130" cy="82" r="3.5" fill="#333e35"/><text x="182" y="20" ${T} font-size="15">30°</text>`),
+    formulas: ["1 大格 ＝ 360 ÷ 12 ＝ 30 度", "分針走 1 分鐘 ＝ 6 度", "時針走 1 小時 ＝ 30 度"],
+    trap: "時針不會停在數字上。過了半小時，它已經多走半格（15 度）。",
+    why: "鐘面一圈 360 度，平分成 12 大格；分針 60 分鐘走一圈，360 ÷ 60 ＝ 6。",
+    example: "分針從 12 走到 7 → 30 × 7 ＝ 210 度；分針走 17 分鐘 → 6 × 17 ＝ 102 度",
+  },
+  {
+    group: "sector", name: "圓裡面的線", from: "五上 第十單元（學校補充）",
+    fig: svg("圓心連到圓上的兩條半徑和一條線，圍成等腰三角形", `<circle cx="130" cy="84" r="62" fill="none" stroke="#333e35" stroke-width="2.2"/><polygon points="130,84 108.8,25.7 192,84" ${S}/><circle cx="130" cy="84" r="4" fill="#333e35"/><text x="104" y="60" ${T} font-size="15">半徑</text><text x="160" y="104" ${T} font-size="15">半徑</text>`),
+    formulas: ["圓心到圓上的線都是半徑", "半徑都一樣長"],
+    trap: "圓裡面的三角形，有兩條邊是半徑時，就是等腰三角形——兩個底角一樣大。",
+    why: "圓就是「離圓心一樣遠的點」畫出來的，所以每條半徑都一樣長。",
+    example: "頂角 110 度的等腰三角形 → 底角 ＝ (180 － 110) ÷ 2 ＝ 35 度",
+    back: "三角形三個角加起來 180 度；一直線（直徑）是 180 度。",
+  },
+  {
+    group: "unit", name: "長度", from: "學過",
+    formulas: ["1 公尺 ＝ 100 公分", "1 公里 ＝ 1000 公尺", "1 公分 ＝ 10 毫米"],
+    trap: "一題裡有公尺又有公分，要先換成一樣的單位再算。",
+    why: "大單位換小單位，數字變大，用乘的；小單位換大單位，用除的。",
+    example: "3 公尺 20 公分 ＝ 320 公分",
+  },
+  {
+    group: "unit", name: "面積的單位", from: "學過",
+    formulas: ["1 平方公尺 ＝ 10000 平方公分", "1 公畝 ＝ 100 平方公尺", "1 公頃 ＝ 100 公畝 ＝ 10000 平方公尺"],
+    trap: "1 平方公尺不是 100 平方公分！是 100×100＝10000。",
+    why: "1 平方公尺是邊長 1 公尺（100 公分）的正方形，100×100＝10000 平方公分。公畝是邊長 10 公尺的正方形，公頃是邊長 100 公尺的正方形。",
+    example: "2 平方公尺 ＝ 20000 平方公分；3 公畝 ＝ 300 平方公尺",
+  },
+  {
+    group: "unit", name: "時間", from: "學過",
+    formulas: ["1 星期 ＝ 7 天", "1 天 ＝ 24 小時", "1 小時 ＝ 60 分鐘", "1 分鐘 ＝ 60 秒"],
+    trap: "題目寫「2 星期」，是 14 天，不是 2 天。時間是 60 進位，不是 100。",
+    why: "時間的單位不是十進位，每一種都要記它自己的數字。",
+    example: "2 星期 ＝ 14 天；1 小時 30 分 ＝ 90 分鐘",
+  },
+];
+/* ════════════════ 資料區結束 ════════════════ */
+
+const grid = document.getElementById('grid');
+const chips = document.getElementById('chips');
+let current = 'all';
+try { current = sessionStorage.getItem('formula.group') || 'all'; } catch (e) {}
+
+function el(tag, cls, textContent) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (textContent != null) node.textContent = textContent;
+  return node;
+}
+
+function rich(parent, value) {
+  const source = String(value ?? '');
+  let start = 0;
+  for (const match of source.matchAll(/\[\[(\d+)\/(\d+)\]\]/g)) {
+    parent.append(source.slice(start, match.index));
+    const frac = el('span', 'frac');
+    frac.setAttribute('role', 'img');
+    frac.setAttribute('aria-label', match[2] + ' 分之 ' + match[1]);
+    frac.append(el('span', '', match[1]), el('span', '', match[2]));
+    parent.append(frac);
+    start = match.index + match[0].length;
+  }
+  parent.append(source.slice(start));
+  return parent;
+}
+
+function renderChips() {
+  const all = [{ key: 'all', name: '全部' }, ...GROUPS];
+  chips.replaceChildren(...all.map(group => {
+    const count = group.key === 'all' ? FORMULAS.length : FORMULAS.filter(f => f.group === group.key).length;
+    const chip = el('button', 'chip');
+    chip.type = 'button';
+    chip.setAttribute('aria-pressed', String(group.key === current));
+    chip.append(group.name, el('small', '', String(count)));
+    chip.addEventListener('click', () => {
+      current = group.key;
+      try { sessionStorage.setItem('formula.group', current); } catch (e) {}
+      renderChips();
+      renderCards();
+    });
+    return chip;
+  }));
+}
+
+function renderCards() {
+  const list = FORMULAS.filter(f => current === 'all' || f.group === current);
+  if (!list.length) { grid.replaceChildren(el('p', 'empty', '這一類還沒有公式。')); return; }
+  grid.replaceChildren(...list.map(item => {
+    const card = el('article', 'card');
+    card.append(el('span', 'tag', item.from || ''), el('h2', '', item.name));
+    if (item.fig) {
+      const fig = el('div', 'fig');
+      fig.innerHTML = item.fig;
+      card.append(fig);
+    }
+    const formula = el('p', 'formula');
+    for (const line of item.formulas) formula.append(rich(el('span'), line));
+    card.append(formula);
+    const trap = el('p', 'trap');
+    trap.append(el('b', '', '容易錯：')); rich(trap, item.trap);
+    card.append(trap);
+    const more = document.createElement('details');
+    more.append(el('summary', '', '為什麼？看例子'));
+    more.append(rich(el('p'), item.why));
+    if (item.example) { const ex = el('p', 'ex'); ex.append(el('b', '', '例')); rich(ex, item.example); more.append(ex); }
+    if (item.back) { const bk = el('p', 'bk'); bk.append(el('b', '', '倒回去')); rich(bk, item.back); more.append(bk); }
+    card.append(more);
+    return card;
+  }));
+}
+
+renderChips();
+renderCards();
+</script>
+</body>
+</html>
