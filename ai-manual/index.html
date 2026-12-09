@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>給 AI 的說明書（填空版）</title>
+<meta name="description" content="先寫三塊：我是誰、我最在乎的三件事、哪些絕對不能碰。複製去改就好。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viviennelu712.github.io/ai-manual/">
+<meta property="og:title" content="給 AI 的說明書（填空版）">
+<meta property="og:description" content="先寫三塊：我是誰、我最在乎的三件事、哪些絕對不能碰。複製去改就好。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#F7F5F0; --surface:#FFFFFF; --ink:#16130E; --ink-2:#2E2922;
+    --muted:#5E5648; --rule:#DDD6C8; --accent:#7A4A1E; --accent-soft:#F1E6D6;
+    --blank:#FFF3C4; --blank-ink:#5A4300;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14120E; --surface:#1E1B15; --ink:#F4EFE6; --ink-2:#E2DACB;
+      --muted:#B3A995; --rule:#3A342A; --accent:#E2AE6E; --accent-soft:#2C251B;
+      --blank:#4A3B10; --blank-ink:#FFE7A0;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;
+    font-size:18px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:36px 16px 0}
+  .back{display:inline-block;font-size:15px;color:var(--accent);text-decoration:none;margin-bottom:28px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 28px;letter-spacing:-.01em;text-wrap:balance}
+  p{margin:0 0 14px;color:var(--ink-2)}
+  .lead{font-size:21px;font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:18px}
+  .steps{list-style:none;margin:24px 0 0;padding:0}
+  .steps li{position:relative;padding-left:40px;margin-bottom:16px;color:var(--ink-2)}
+  .steps strong{color:var(--ink)}
+  .step-number{
+    position:absolute;left:0;top:3px;width:28px;height:28px;display:grid;place-items:center;
+    border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-weight:700;font-size:14px;line-height:1;
+  }
+  .copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+  .copy{
+    min-height:44px;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;
+    font:inherit;font-size:16px;font-weight:700;color:var(--paper);background:var(--accent);
+  }
+  .copy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .copy-status{font-size:15px;color:var(--muted)}
+  .closing{
+    border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;
+    padding:14px 16px;margin:28px 0 0;
+  }
+  .vjoin{
+    max-width:760px;width:calc(100% - 32px);margin:40px auto 32px;padding:24px 22px;
+    border-radius:18px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);
+  }
+  .vjoin h2{margin:0 0 8px;font-size:22px;line-height:1.35}
+  .vjoin p{margin:0 0 16px;font-size:16px;line-height:1.7}
+  .vjoin a{
+    display:inline-block;padding:13px 24px;border-radius:999px;background:var(--accent);
+    color:var(--paper);font-size:17px;font-weight:700;text-decoration:none;
+  }
+  .vjoin a:hover{filter:brightness(.92)}
+  @media print{
+    .vjoin,.back,.copy-row{display:none}
+  }
+  .prep{margin-top:28px}
+  .prep h2{font-size:22px;line-height:1.4;margin:0 0 12px}
+  .prep .steps{margin-top:0}
+  .prompt{
+    margin:0;padding:16px;background:var(--accent-soft);border-radius:12px;
+    font-size:17px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .prompt .blank{background:var(--blank);color:var(--blank-ink);border-radius:4px}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">← 回 Vivian 首頁</a>
+  <h1>給 AI 的說明書（填空版）</h1>
+
+  <p class="lead">這是我給 AI 的「說明書」填空版，你可以直接複製去改 👇</p>
+  <p>先寫三塊就好，寫不滿也沒關係，之後想到再加。黃色的地方換成你自己的。</p>
+
+  <blockquote class="prompt" id="manual">【我是誰】
+我是<span class="blank">＿＿</span>（例如：兩個孩子的媽媽，平常上班，晚上才有時間）。
+我用 AI 主要是想<span class="blank">＿＿</span>（例如：幫孩子整理錯題、幫我排一週的事）。
+我不懂技術，請用白話跟我講，不要用專有名詞。
+
+【我最在乎的三件事】
+1. <span class="blank">＿＿</span>（例如：孩子的事情一定要準確，不確定就說不確定）
+2. <span class="blank">＿＿</span>（例如：先給我結論，再說為什麼）
+3. <span class="blank">＿＿</span>（例如：一律用繁體中文）
+
+【哪些絕對不能碰】
+- <span class="blank">＿＿</span>（例如：孩子的名字和照片不要放到任何公開的地方）
+- <span class="blank">＿＿</span>（例如：沒問過我，不要幫我寄出、發布、刪除任何東西）</blockquote>
+  <div class="copy-row">
+    <button class="copy" type="button" aria-controls="manual">複製</button>
+    <span class="copy-status" role="status"></span>
+  </div>
+
+  <section class="prep">
+    <h2>寫好之後，放在 AI 每次開工都會讀到的地方：</h2>
+    <ol class="steps" role="list">
+      <li><span class="step-number" aria-hidden="true">1.</span> <strong>ChatGPT</strong>：左下角你的名字 →「個人化」→「自訂指令」，貼進去存檔。</li>
+      <li><span class="step-number" aria-hidden="true">2.</span> <strong>Claude</strong>：開一個「專案」，貼在「專案指示」裡。</li>
+    </ol>
+    <p>沒用過也沒關係：這兩個都是 AI 聊天工具，用 Google 帳號就能登入，電腦網頁或手機 App 都可以。</p>
+  </section>
+
+  <p class="closing">貼好之後，隨便問它一件事，你會發現它講話的方式就不一樣了。你平常最常用哪一個 AI？私訊跟我說，我告訴你放哪裡最順。</p>
+</main>
+<footer class="vjoin" aria-label="陪跑">
+  <h2>想跟我一起，把這套做進你家？</h2>
+  <p>這一頁是其中一件。我在陪身邊的媽媽，從裝好工具開始，一起把 AI 用進每天的生活和孩子的學習。媽媽先會，再教孩子。</p>
+  <a href="../#join">看陪跑怎麼進行、先登記 →</a>
+</footer>
+<script>
+  const copyButton = document.querySelector('.copy');
+  const copyStatus = document.querySelector('.copy-status');
+  const copyTarget = document.getElementById(copyButton.getAttribute('aria-controls'));
+
+  copyButton.addEventListener('click', async () => {
+    const text = copyTarget.matches('ol')
+      ? Array.from(copyTarget.children, step => step.textContent.trim()).join('\n')
+      : copyTarget.textContent.trim();
+
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = '已複製';
+        return;
+      } catch (error) {
+        // 剪貼簿無法寫入時，改選取頁面上原有的文字。
+      }
+    }
+
+    const range = document.createRange();
+    range.selectNodeContents(copyTarget);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = '已選取文字，可手動複製';
+  });
+</script>
+</body>
+</html>
