@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>孩子不會的數學題，讓 AI 一步一步拆給他看</title>
+<meta name="description" content="用免費的 Gemini 做一頁「四步解題說明」，孩子像看影片一樣看。媽媽先看一遍，答案對了再給孩子。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viviennelu712.github.io/math-steps/">
+<meta property="og:title" content="孩子不會的數學題，讓 AI 一步一步拆給他看">
+<meta property="og:description" content="用免費的 Gemini 做一頁「四步解題說明」，孩子像看影片一樣看。媽媽先看一遍，答案對了再給孩子。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#F7F5F0; --surface:#FFFFFF; --ink:#16130E; --ink-2:#2E2922;
+    --muted:#5E5648; --rule:#DDD6C8; --accent:#7A4A1E; --accent-soft:#F1E6D6;
+    --blank:#FFF3C4; --blank-ink:#5A4300;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14120E; --surface:#1E1B15; --ink:#F4EFE6; --ink-2:#E2DACB;
+      --muted:#B3A995; --rule:#3A342A; --accent:#E2AE6E; --accent-soft:#2C251B;
+      --blank:#4A3B10; --blank-ink:#FFE7A0;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;
+    font-size:18px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:36px 16px 0}
+  .back{display:inline-block;font-size:15px;color:var(--accent);text-decoration:none;margin-bottom:28px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 28px;letter-spacing:-.01em;text-wrap:balance}
+  p{margin:0 0 14px;color:var(--ink-2)}
+  .lead{font-size:21px;font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:18px}
+  .steps{list-style:none;margin:24px 0 0;padding:0}
+  .steps li{position:relative;padding-left:40px;margin-bottom:16px;color:var(--ink-2)}
+  .steps strong{color:var(--ink)}
+  .step-number{
+    position:absolute;left:0;top:3px;width:28px;height:28px;display:grid;place-items:center;
+    border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-weight:700;font-size:14px;line-height:1;
+  }
+  .copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+  .copy{
+    min-height:44px;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;
+    font:inherit;font-size:16px;font-weight:700;color:var(--paper);background:var(--accent);
+  }
+  .copy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .copy-status{font-size:15px;color:var(--muted)}
+  .closing{
+    border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;
+    padding:14px 16px;margin:28px 0 0;
+  }
+  .vjoin{
+    max-width:760px;width:calc(100% - 32px);margin:40px auto 32px;padding:24px 22px;
+    border-radius:18px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);
+  }
+  .vjoin h2{margin:0 0 8px;font-size:22px;line-height:1.35}
+  .vjoin p{margin:0 0 16px;font-size:16px;line-height:1.7}
+  .vjoin a{
+    display:inline-block;padding:13px 24px;border-radius:999px;background:var(--accent);
+    color:var(--paper);font-size:17px;font-weight:700;text-decoration:none;
+  }
+  .vjoin a:hover{filter:brightness(.92)}
+  @media print{
+    .vjoin,.back,.copy-row{display:none}
+  }
+  .prep{margin-top:28px}
+  .prep h2{font-size:22px;line-height:1.4;margin:0 0 12px}
+  .prep .steps{margin-top:0}
+  .prompt{
+    margin:0;padding:16px;background:var(--accent-soft);border-radius:12px;
+    font-size:17px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .prompt .blank{background:var(--blank);color:var(--blank-ink);border-radius:4px}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">← 回 Vivian 首頁</a>
+  <h1>孩子不會的數學題，讓 AI 一步一步拆給他看</h1>
+
+  <p class="lead">換個數字、換個故事，孩子就認不出來？把那一題拆開給他看。</p>
+  <p>我自己是用 AI 寫程式做成動畫影片；這裡給你一個比較簡單、免費、手機電腦都能做的版本：用 Gemini 做成一頁「一步一步會動的解題說明」，孩子可以像看影片一樣看。</p>
+  <p>沒用過 Gemini 也沒關係：它是 Google 的 AI，打開 gemini.google.com（或下載 Gemini App），用你的 Google 帳號（Gmail 那個）登入就能用。</p>
+
+  <section class="prep">
+    <h2>先準備</h2>
+    <ol class="steps" role="list">
+      <li><span class="step-number" aria-hidden="true">1</span> 孩子不會的那一題，拍清楚（只拍題目，不用拍孩子寫的字）。</li>
+      <li><span class="step-number" aria-hidden="true">2</span> 你自己先知道正確答案（課本、解答本、老師給的都可以）。</li>
+    </ol>
+  </section>
+
+  <section class="prep">
+    <h2>怎麼做</h2>
+    <ol class="steps" role="list">
+      <li><span class="step-number" aria-hidden="true">1</span> 打開 Gemini，在輸入框下面的工具裡選<strong>「Canvas」</strong>。</li>
+      <li><span class="step-number" aria-hidden="true">2</span> 把題目照片上傳，再把下面這段貼進去。黃色的地方換成你家的。</li>
+    </ol>
+  </section>
+
+  <blockquote class="prompt" id="prompt">這是台灣小學<span class="blank">＿</span>年級的數學題，正確答案是<span class="blank">＿＿</span>。請做成一頁給孩子看的解題說明，用繁體中文、台灣用語。固定分四步，畫面上方一直顯示這四步，講到哪一步就亮哪一步：① 問什麼 ② 看出這是什麼題型（例如：比什麼、先求什麼、公因數還是公倍數）③ 算到底 ④ 回到題目、寫答句。每一步用圖或動畫說明「為什麼這樣做」，不要只給算式。題目裡用不到的數字要特別指出來。中間只停一次，問孩子一個問題，讓他自己想 3 秒再往下。最後一句寫：「換你。關掉畫面，用這四步講一遍給媽媽聽。」</blockquote>
+  <div class="copy-row">
+    <button class="copy" type="button" aria-controls="prompt">複製這段</button>
+    <span class="copy-status" role="status"></span>
+  </div>
+
+  <ol class="steps" role="list" start="3">
+    <li><span class="step-number" aria-hidden="true">3</span> 做好後按右上角的預覽，從頭點一遍。</li>
+  </ol>
+
+  <p class="closing"><strong>最重要的一步：媽媽先看一遍，答案對了才給孩子看。</strong><br>AI 會算錯、會把照片裡的數字看錯。所以一定要先把正確答案告訴它；看到哪一步不對，直接跟它說「第 ③ 步算錯了，正確是＿＿」，它會改。</p>
+
+  <section class="prep">
+    <h2>看完之後</h2>
+    <p>讓孩子關掉畫面，自己再做一遍；愛講話的孩子，就讓他照四步講一遍給你聽。過幾天遇到「換個數字、換個故事」的同類題，看他認不認得出來。</p>
+  </section>
+
+  <section class="prep">
+    <h2>卡住的地方</h2>
+    <ul>
+      <li>找不到 Canvas → 用電腦開 gemini.google.com，在輸入框下方的「工具」裡找。</li>
+      <li>做出來太花、孩子只看動畫 → 跟它說「動畫少一點，四步的字要大、要一直看得到」。</li>
+    </ul>
+    <p>想做成真的會講話的影片，可以看另一頁：<a href="../math-video/">孩子不會的題目，做成解題影片</a>。</p>
+  </section>
+
+  <p class="closing">先從孩子最卡的一題試。你平常是用什麼 AI 或工具陪孩子做數學？到 IG 或 Threads @vivienne.lu.ww 私訊跟我說，我看看怎麼接得上。</p>
+</main>
+<footer class="vjoin" id="book" aria-label="小班預約">
+<style>
+.vjoin .vj-tag{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.04em;opacity:.85}
+.vjoin .vj-form{display:grid;gap:12px;margin:4px 0 0}
+.vjoin .vj-form[hidden],.vjoin .vj-thanks[hidden]{display:none}
+.vjoin .vj-form label{display:grid;gap:6px;font-size:15px;font-weight:700}
+.vjoin .vj-form input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(0,0,0,.25);border-radius:12px;background:#fff;color:#16130E;font-size:16px;font-family:inherit}
+.vjoin .vj-form button{justify-self:start;padding:14px 28px;border:0;border-radius:999px;background:var(--accent,#7A4A1E);color:#fff;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+.vjoin .vj-form button:hover{filter:brightness(.92)}
+.vjoin .vj-small{margin:0;font-size:14px;opacity:.85}
+.vjoin .vj-small a{display:inline;padding:0;border-radius:0;background:none;color:inherit;font-size:inherit;font-weight:400;text-decoration:underline}
+.vjoin .vj-thanks{margin:4px 0 0;font-size:17px;font-weight:700}
+@media (prefers-color-scheme:dark){.vjoin .vj-form button{color:#111}.vjoin .vj-small a{color:inherit}}
+</style>
+  <p class="vj-tag">小班預約｜現在就可以約</p>
+  <h2>想有人陪你，把這一頁做一次？</h2>
+  <p>約 90 分鐘，2–4 人小班，一個人也可以約；線上或面對面（台中）都可以。當場把工具裝好，用你家孩子真的作業、或你最想解決的一件事，把這一頁的做法做出第一版，回家接著用。媽媽先會，再教孩子。</p>
+  <form class="vj-form" action="https://docs.google.com/forms/d/e/1FAIpQLScTqZ-fMZVHgCwm4c8NxebUkkRRVwpWT2S_XHYTEy70RByNzA/formResponse" method="POST" target="vj-sink">
+    <label>怎麼稱呼你<input name="entry.1313313395" autocomplete="name" required></label>
+    <label>怎麼聯絡你（LINE ID、Email 或 IG）<input name="entry.1397604744" required></label>
+    <input type="hidden" name="entry.532689738" class="vj-src">
+    <button type="submit">預約小班 →</button>
+    <p class="vj-small">送出後我會聯絡你約時間，只有我看得到。想先看費用和怎麼進行：<a href="https://viviennelu712.github.io/#join">看這裡</a></p>
+  </form>
+  <p class="vj-thanks" hidden>收到了，謝謝你。我會用你留的方式聯絡你，約時間。</p>
+  <iframe name="vj-sink" title="預約送出" hidden></iframe>
+<script>
+(function(){var f=document.querySelector('.vjoin .vj-form');if(!f)return;
+f.querySelector('.vj-src').value=location.pathname;
+f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.querySelector('.vjoin .vj-thanks').hidden=false;},600);});})();
+</script>
+</footer>
+<script>
+  const copyButton = document.querySelector('.copy');
+  const copyStatus = document.querySelector('.copy-status');
+  const copyTarget = document.getElementById(copyButton.getAttribute('aria-controls'));
+
+  copyButton.addEventListener('click', async () => {
+    const text = copyTarget.matches('ol')
+      ? Array.from(copyTarget.children, step => step.textContent.trim()).join('\n')
+      : copyTarget.textContent.trim();
+
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = '已複製';
+        return;
+      } catch (error) {
+        // 剪貼簿無法寫入時，改選取頁面上原有的文字。
+      }
+    }
+
+    const range = document.createRange();
+    range.selectNodeContents(copyTarget);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = '已選取文字，可手動複製';
+  });
+</script>
+</body>
+</html>
