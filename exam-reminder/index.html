@@ -166,10 +166,37 @@
 
   <p class="closing">我覺得最有用的不是這張單子本身，是孩子考前自己唸、考完自己勾。他自己知道哪一步救了他 😊</p>
 </main>
-<footer class="vjoin" aria-label="陪跑">
-  <h2>想跟我一起，把這套做進你家？</h2>
-  <p>這一頁是其中一件。我在陪身邊的媽媽，從裝好工具開始，一起把 AI 用進每天的生活和孩子的學習。媽媽先會，再教孩子。</p>
-  <a href="../#join">看陪跑怎麼進行、先登記 →</a>
+<footer class="vjoin" id="book" aria-label="小班預約">
+<style>
+.vjoin .vj-tag{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.04em;opacity:.85}
+.vjoin .vj-form{display:grid;gap:12px;margin:4px 0 0}
+.vjoin .vj-form[hidden],.vjoin .vj-thanks[hidden]{display:none}
+.vjoin .vj-form label{display:grid;gap:6px;font-size:15px;font-weight:700}
+.vjoin .vj-form input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(0,0,0,.25);border-radius:12px;background:#fff;color:#16130E;font-size:16px;font-family:inherit}
+.vjoin .vj-form button{justify-self:start;padding:14px 28px;border:0;border-radius:999px;background:var(--accent,#7A4A1E);color:#fff;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+.vjoin .vj-form button:hover{filter:brightness(.92)}
+.vjoin .vj-small{margin:0;font-size:14px;opacity:.85}
+.vjoin .vj-small a{display:inline;padding:0;border-radius:0;background:none;color:inherit;font-size:inherit;font-weight:400;text-decoration:underline}
+.vjoin .vj-thanks{margin:4px 0 0;font-size:17px;font-weight:700}
+@media (prefers-color-scheme:dark){.vjoin .vj-form button{color:#111}.vjoin .vj-small a{color:inherit}}
+</style>
+  <p class="vj-tag">小班預約｜現在就可以約</p>
+  <h2>想有人陪你，把這一頁做一次？</h2>
+  <p>約 90 分鐘，2–4 人小班，一個人也可以約；線上或面對面（台中）都可以。當場把工具裝好，用你家孩子真的作業、或你最想解決的一件事，把這一頁的做法做出第一版，回家接著用。媽媽先會，再教孩子。</p>
+  <form class="vj-form" action="https://docs.google.com/forms/d/e/1FAIpQLScTqZ-fMZVHgCwm4c8NxebUkkRRVwpWT2S_XHYTEy70RByNzA/formResponse" method="POST" target="vj-sink">
+    <label>怎麼稱呼你<input name="entry.1313313395" autocomplete="name" required></label>
+    <label>怎麼聯絡你（LINE ID、Email 或 IG）<input name="entry.1397604744" required></label>
+    <input type="hidden" name="entry.532689738" class="vj-src">
+    <button type="submit">預約小班 →</button>
+    <p class="vj-small">送出後我會聯絡你約時間，只有我看得到。想先看費用和怎麼進行：<a href="https://viviennelu712.github.io/#join">看這裡</a></p>
+  </form>
+  <p class="vj-thanks" hidden>收到了，謝謝你。我會用你留的方式聯絡你，約時間。</p>
+  <iframe name="vj-sink" title="預約送出" hidden></iframe>
+<script>
+(function(){var f=document.querySelector('.vjoin .vj-form');if(!f)return;
+f.querySelector('.vj-src').value=location.pathname;
+f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.querySelector('.vjoin .vj-thanks').hidden=false;},600);});})();
+</script>
 </footer>
 <script>
   document.querySelectorAll('.copy').forEach(btn => {
