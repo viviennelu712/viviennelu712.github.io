@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>孩子不會的數學題，讓 AI 一步一步拆給他看</title>
-<meta name="description" content="用免費的 Gemini 做一頁「四步解題說明」，孩子像看影片一樣看。媽媽先看一遍，答案對了再給孩子。">
+<meta name="description" content="拍一張題目、貼一句話，免費的 Gemini 就做出一步一步的解題畫面。媽媽先看一遍，答案對了再給孩子。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://viviennelu712.github.io/math-steps/">
 <meta property="og:title" content="孩子不會的數學題，讓 AI 一步一步拆給他看">
-<meta property="og:description" content="用免費的 Gemini 做一頁「四步解題說明」，孩子像看影片一樣看。媽媽先看一遍，答案對了再給孩子。">
+<meta property="og:description" content="拍一張題目、貼一句話，免費的 Gemini 就做出一步一步的解題畫面。媽媽先看一遍，答案對了再給孩子。">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
@@ -90,52 +90,44 @@
   <h1>孩子不會的數學題，讓 AI 一步一步拆給他看</h1>
 
   <p class="lead">換個數字、換個故事，孩子就認不出來？把那一題拆開給他看。</p>
-  <p>我自己是用 AI 寫程式做成動畫影片；這裡給你一個比較簡單、免費、手機電腦都能做的版本：用 Gemini 做成一頁「一步一步會動的解題說明」，孩子可以像看影片一樣看。</p>
-  <p>沒用過 Gemini 也沒關係：它是 Google 的 AI，打開 gemini.google.com（或下載 Gemini App），用你的 Google 帳號（Gmail 那個）登入就能用。</p>
+  <p>拍一張題目、貼一句話，免費的 Gemini 就會做出一頁「一步一步點著看」的解題畫面：題目裡用不到的數字它會標出來，還會畫圖、讓孩子自己填答案。不用學任何新工具。</p>
 
   <section class="prep">
-    <h2>先準備</h2>
+    <h2>三步就好</h2>
     <ol class="steps" role="list">
-      <li><span class="step-number" aria-hidden="true">1</span> 孩子不會的那一題，拍清楚（只拍題目，不用拍孩子寫的字）。</li>
-      <li><span class="step-number" aria-hidden="true">2</span> 你自己先知道正確答案（課本、解答本、老師給的都可以）。</li>
+      <li><span class="step-number" aria-hidden="true">1</span> 打開 Gemini（電腦開 gemini.google.com，手機下載 Gemini App），用你的 Gmail 帳號登入。它是 Google 的 AI，免費。</li>
+      <li><span class="step-number" aria-hidden="true">2</span> 把孩子不會的那一題<strong>拍下來傳上去</strong>（只拍題目，不用拍孩子寫的字），再貼下面這句。黃色的地方換成你家的。</li>
     </ol>
   </section>
 
-  <section class="prep">
-    <h2>怎麼做</h2>
-    <ol class="steps" role="list">
-      <li><span class="step-number" aria-hidden="true">1</span> 打開 Gemini，在輸入框下面的工具裡選<strong>「Canvas」</strong>。</li>
-      <li><span class="step-number" aria-hidden="true">2</span> 把題目照片上傳，再把下面這段貼進去。黃色的地方換成你家的。</li>
-    </ol>
-  </section>
-
-  <blockquote class="prompt" id="prompt">這是台灣小學<span class="blank">＿</span>年級的數學題，正確答案是<span class="blank">＿＿</span>。請做成一頁給孩子看的解題說明，用繁體中文、台灣用語。固定分四步，畫面上方一直顯示這四步，講到哪一步就亮哪一步：① 問什麼 ② 看出這是什麼題型（例如：比什麼、先求什麼、公因數還是公倍數）③ 算到底 ④ 回到題目、寫答句。每一步用圖或動畫說明「為什麼這樣做」，不要只給算式。題目裡用不到的數字要特別指出來。中間只停一次，問孩子一個問題，讓他自己想 3 秒再往下。最後一句寫：「換你。關掉畫面，用這四步講一遍給媽媽聽。」</blockquote>
+  <blockquote class="prompt" id="prompt">把這題做成一個可以點的網頁，一步一步講給我<span class="blank">＿</span>年級的孩子看，正確答案是<span class="blank">＿＿</span>。</blockquote>
   <div class="copy-row">
-    <button class="copy" type="button" aria-controls="prompt">複製這段</button>
+    <button class="copy" type="button" aria-controls="prompt">複製這句</button>
     <span class="copy-status" role="status"></span>
   </div>
 
   <ol class="steps" role="list" start="3">
-    <li><span class="step-number" aria-hidden="true">3</span> 做好後按右上角的預覽，從頭點一遍。</li>
+    <li><span class="step-number" aria-hidden="true">3</span> 等大約一分鐘，畫面就出來了。<strong>媽媽先從頭點一遍</strong>，答案對了才給孩子看。</li>
   </ol>
 
-  <p class="closing"><strong>最重要的一步：媽媽先看一遍，答案對了才給孩子看。</strong><br>AI 會算錯、會把照片裡的數字看錯。所以一定要先把正確答案告訴它；看到哪一步不對，直接跟它說「第 ③ 步算錯了，正確是＿＿」，它會改。</p>
+  <p class="closing"><strong>為什麼一定要先告訴它正確答案：</strong>AI 會算錯、會把照片裡的數字看錯。答案先給它，它就照著對的方向拆。你點的時候看到哪一步不對，直接跟它說「第＿步算錯了，正確是＿＿」，它會改。</p>
 
   <section class="prep">
     <h2>看完之後</h2>
-    <p>讓孩子關掉畫面，自己再做一遍；愛講話的孩子，就讓他照四步講一遍給你聽。過幾天遇到「換個數字、換個故事」的同類題，看他認不認得出來。</p>
+    <p>讓孩子關掉畫面，自己再做一遍；愛講話的孩子，就讓他一步一步講給你聽。過幾天遇到「換個數字、換個故事」的同類題，看他認不認得出來。</p>
   </section>
 
   <section class="prep">
     <h2>卡住的地方</h2>
     <ul>
-      <li>找不到 Canvas → 用電腦開 gemini.google.com，在輸入框下方的「工具」裡找。</li>
-      <li>做出來太花、孩子只看動畫 → 跟它說「動畫少一點，四步的字要大、要一直看得到」。</li>
+      <li>回覆是空白、或只給一段文字 → 按回覆下面那個<strong>圈圈箭頭</strong>（重新產生），通常第二次就出來。</li>
+      <li>手機上做不出來 → 改用電腦開 gemini.google.com，同一句話再貼一次。</li>
+      <li>畫面太花、孩子只顧著看動畫 → 跟它說「動畫少一點，字大一點」。</li>
     </ul>
     <p>想做成真的會講話的影片，可以看另一頁：<a href="../math-video/">孩子不會的題目，做成解題影片</a>。</p>
   </section>
 
-  <p class="closing">先從孩子最卡的一題試。你平常是用什麼 AI 或工具陪孩子做數學？到 IG 或 Threads @vivienne.lu.ww 私訊跟我說，我看看怎麼接得上。</p>
+  <p class="closing">先從孩子最卡的一題試。做出來哪裡怪怪的，截圖到 IG 或 Threads @vivienne.lu.ww 私訊我，我們一起看。</p>
 </main>
 <footer class="vjoin" id="book" aria-label="小班預約">
 <style>
