@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>成語、難詞記不住？做一頁「聽難詞」，點一下就唸意思</title>
+<meta name="description" content="把這一課的成語、難詞貼給 AI，做成一頁點一下就唸意思的網頁。分「一定要會」和「聽過就好」兩區，孩子自己點、自己聽。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viviennelu712.github.io/hard-words/">
+<meta property="og:title" content="成語、難詞記不住？做一頁「聽難詞」，點一下就唸意思">
+<meta property="og:description" content="把這一課的成語、難詞貼給 AI，做成一頁點一下就唸意思的網頁。分「一定要會」和「聽過就好」兩區，孩子自己點、自己聽。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#F7F5F0; --surface:#FFFFFF; --ink:#16130E; --ink-2:#2E2922;
+    --muted:#5E5648; --rule:#DDD6C8; --accent:#7A4A1E; --accent-soft:#F1E6D6;
+    --blank:#FFF3C4; --blank-ink:#5A4300;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14120E; --surface:#1E1B15; --ink:#F4EFE6; --ink-2:#E2DACB;
+      --muted:#B3A995; --rule:#3A342A; --accent:#E2AE6E; --accent-soft:#2C251B;
+      --blank:#4A3B10; --blank-ink:#FFE7A0;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;
+    font-size:18px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:36px 16px 0}
+  .back{display:inline-block;font-size:15px;color:var(--accent);text-decoration:none;margin-bottom:28px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 28px;letter-spacing:-.01em;text-wrap:balance}
+  p{margin:0 0 14px;color:var(--ink-2)}
+  .lead{font-size:21px;font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:18px}
+  .steps{list-style:none;margin:24px 0 0;padding:0}
+  .steps li{position:relative;padding-left:40px;margin-bottom:16px;color:var(--ink-2)}
+  .steps strong{color:var(--ink)}
+  .step-number{
+    position:absolute;left:0;top:3px;width:28px;height:28px;display:grid;place-items:center;
+    border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-weight:700;font-size:14px;line-height:1;
+  }
+  .copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+  .copy{
+    min-height:44px;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;
+    font:inherit;font-size:16px;font-weight:700;color:var(--paper);background:var(--accent);
+  }
+  .copy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .copy-status{font-size:15px;color:var(--muted)}
+  .closing{
+    border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;
+    padding:14px 16px;margin:28px 0 0;
+  }
+  .vjoin{
+    max-width:760px;width:calc(100% - 32px);margin:40px auto 32px;padding:24px 22px;
+    border-radius:18px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);
+  }
+  .vjoin h2{margin:0 0 8px;font-size:22px;line-height:1.35}
+  .vjoin p{margin:0 0 16px;font-size:16px;line-height:1.7}
+  .vjoin a{
+    display:inline-block;padding:13px 24px;border-radius:999px;background:var(--accent);
+    color:var(--paper);font-size:17px;font-weight:700;text-decoration:none;
+  }
+  .vjoin a:hover{filter:brightness(.92)}
+  @media print{
+    .vjoin,.back,.copy-row{display:none}
+  }
+  .prep{margin-top:28px}
+  .prep h2{font-size:22px;line-height:1.4;margin:0 0 12px}
+  .prep .steps{margin-top:0}
+  .prompt{
+    margin:0;padding:16px;background:var(--accent-soft);border-radius:12px;
+    font-size:17px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .prompt .blank{background:var(--blank);color:var(--blank-ink);border-radius:4px}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">← 回 Vivian 首頁</a>
+  <h1>成語、難詞記不住？<br>做一頁「聽難詞」，點一下就唸意思</h1>
+
+  <p class="lead">一個詞一張卡，點一下就唸意思，孩子自己點、自己聽。</p>
+  <p>把這一課的成語、難詞貼給 AI，請它做成一頁網頁：分「一定要會」和「聽過就好」兩區，按「全部聽」會一張一張自己往下唸。下面這段話可以直接複製去用。</p>
+
+  <section class="prep">
+    <h2>先準備</h2>
+    <ol class="steps" role="list">
+      <li><span class="step-number" aria-hidden="true">1</span> 孩子這一課要會的成語、難詞（課本、習作、補充講義上圈起來的），<strong>打字或拍照都可以</strong>。</li>
+      <li><span class="step-number" aria-hidden="true">2</span> 打開 ChatGPT 或 Claude，用電腦做比較好操作。<strong>沒用過也沒關係</strong>：ChatGPT 打開 chatgpt.com，用 Google 帳號就能登入，免費版就做得出來。</li>
+      <li><span class="step-number" aria-hidden="true">3</span> 把下面這段貼給 AI。黃色的地方換成你家的。</li>
+    </ol>
+  </section>
+
+  <blockquote class="prompt" id="prompt">我要幫<span class="blank">＿</span>年級的孩子做一頁「聽難詞」網頁，讓他點一下就聽到成語的意思。
+這一課的難詞（或看我附的照片）：
+一定要會：<span class="blank">＿＿、＿＿、＿＿</span>
+聽過就好：<span class="blank">＿＿、＿＿</span>
+請你：
+1. 每個詞的意思，用國小生聽得懂的白話寫一句。先列給我核對，我說好再做網頁。
+2. 做成一個網頁：一個詞一張大卡片，卡片上只放詞。點一下卡片，就用中文（台灣）語音唸「詞＋意思」，意思同時出現在卡片上；再點一下就停。
+3. 分兩區：「一定要會」放上面，「聽過就好」放下面、顏色淡一點。
+4. 每一區有一個「全部聽」按鈕，按了會一張一張自己往下唸。
+5. 畫面簡單、字大，不要放別的東西。</blockquote>
+  <div class="copy-row">
+    <button class="copy" type="button" aria-controls="prompt">複製這段</button>
+    <span class="copy-status" role="status"></span>
+  </div>
+
+  <p class="closing"><strong>意思一定要自己先核對：</strong>AI 寫的意思有時候不準。它列出來之後先看一遍，不對就直接跟它說「＿＿的意思改成＿＿」，你說好了它才做網頁。</p>
+
+  <section class="prep">
+    <h2>做好之後</h2>
+    <p>AI 做好會出現一個可以點的預覽，媽媽先自己點幾張聽聽看，再給孩子。孩子累了不用每個都學，聽一聽就帶過；「一定要會」那區先聽。</p>
+  </section>
+
+  <section class="prep">
+    <h2>卡住的地方</h2>
+    <ul>
+      <li>只看到一大段程式碼、沒有可以點的畫面 → 跟它說「請用可以直接預覽的方式做」（ChatGPT 會開「畫布」，Claude 會在右邊出現網頁）。</li>
+      <li>唸的聲音是電腦內建的，每台不太一樣；破音字唸錯 → 跟 AI 說「＿＿這個字換一個同音字代唸」。</li>
+      <li>孩子的名字、學校不用給 AI。</li>
+    </ul>
+  </section>
+
+  <p class="closing">先做一課就好。做出來哪裡怪怪的，截圖到 IG 或 Threads @vivienne.lu.ww 私訊我，我們一起看。</p>
+</main>
+<footer class="vjoin" id="book" aria-label="小班預約">
+<style>
+.vjoin .vj-tag{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.04em;opacity:.85}
+.vjoin .vj-form{display:grid;gap:12px;margin:4px 0 0}
+.vjoin .vj-form[hidden],.vjoin .vj-thanks[hidden]{display:none}
+.vjoin .vj-form label{display:grid;gap:6px;font-size:15px;font-weight:700}
+.vjoin .vj-form input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(0,0,0,.25);border-radius:12px;background:#fff;color:#16130E;font-size:16px;font-family:inherit}
+.vjoin .vj-form button{justify-self:start;padding:14px 28px;border:0;border-radius:999px;background:var(--accent,#7A4A1E);color:#fff;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+.vjoin .vj-form button:hover{filter:brightness(.92)}
+.vjoin .vj-small{margin:0;font-size:14px;opacity:.85}
+.vjoin .vj-small a{display:inline;padding:0;border-radius:0;background:none;color:inherit;font-size:inherit;font-weight:400;text-decoration:underline}
+.vjoin .vj-thanks{margin:4px 0 0;font-size:17px;font-weight:700}
+@media (prefers-color-scheme:dark){.vjoin .vj-form button{color:#111}.vjoin .vj-small a{color:inherit}}
+</style>
+  <p class="vj-tag">小班預約｜現在就可以約</p>
+  <h2>想有人陪你，把這一頁做一次？</h2>
+  <p>約 90 分鐘，2–4 人小班，一個人也可以約；線上或面對面（台中）都可以。當場把工具裝好，用你家孩子真的作業、或你最想解決的一件事，把這一頁的做法做出第一版，回家接著用。媽媽先會，再教孩子。</p>
+  <form class="vj-form" action="https://docs.google.com/forms/d/e/1FAIpQLScTqZ-fMZVHgCwm4c8NxebUkkRRVwpWT2S_XHYTEy70RByNzA/formResponse" method="POST" target="vj-sink">
+    <label>怎麼稱呼你<input name="entry.1313313395" autocomplete="name" required></label>
+    <label>怎麼聯絡你（LINE ID、Email 或 IG）<input name="entry.1397604744" required></label>
+    <input type="hidden" name="entry.532689738" class="vj-src">
+    <button type="submit">預約小班 →</button>
+    <p class="vj-small">送出後我會聯絡你約時間，只有我看得到。想先看費用和怎麼進行：<a href="https://viviennelu712.github.io/#join">看這裡</a></p>
+  </form>
+  <p class="vj-thanks" hidden>收到了，謝謝你。我會用你留的方式聯絡你，約時間。</p>
+  <iframe name="vj-sink" title="預約送出" hidden></iframe>
+<script>
+(function(){var f=document.querySelector('.vjoin .vj-form');if(!f)return;
+f.querySelector('.vj-src').value=location.pathname;
+f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.querySelector('.vjoin .vj-thanks').hidden=false;},600);});})();
+</script>
+</footer>
+<script>
+  const copyButton = document.querySelector('.copy');
+  const copyStatus = document.querySelector('.copy-status');
+  const copyTarget = document.getElementById(copyButton.getAttribute('aria-controls'));
+
+  copyButton.addEventListener('click', async () => {
+    const text = copyTarget.matches('ol')
+      ? Array.from(copyTarget.children, step => step.textContent.trim()).join('\n')
+      : copyTarget.textContent.trim();
+
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = '已複製';
+        return;
+      } catch (error) {
+        // 剪貼簿無法寫入時，改選取頁面上原有的文字。
+      }
+    }
+
+    const range = document.createRange();
+    range.selectNodeContents(copyTarget);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = '已選取文字，可手動複製';
+  });
+</script>
+</body>
+</html>
