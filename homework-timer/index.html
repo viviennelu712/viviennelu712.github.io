@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>孩子寫作業拖拖拉拉？做一頁「任務＋計時＋打勾」</title>
+<meta name="description" content="用免費的 Gemini 貼一段話，做出倒數計時＋今天任務清單＋做完打勾的小頁面。孩子自己設時間、自己按開始、自己打勾。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://viviennelu712.github.io/homework-timer/">
+<meta property="og:title" content="孩子寫作業拖拖拉拉？做一頁「任務＋計時＋打勾」">
+<meta property="og:description" content="用免費的 Gemini 貼一段話，做出倒數計時＋今天任務清單＋做完打勾的小頁面。孩子自己設時間、自己按開始、自己打勾。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#F7F5F0; --surface:#FFFFFF; --ink:#16130E; --ink-2:#2E2922;
+    --muted:#5E5648; --rule:#DDD6C8; --accent:#7A4A1E; --accent-soft:#F1E6D6;
+    --blank:#FFF3C4; --blank-ink:#5A4300;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14120E; --surface:#1E1B15; --ink:#F4EFE6; --ink-2:#E2DACB;
+      --muted:#B3A995; --rule:#3A342A; --accent:#E2AE6E; --accent-soft:#2C251B;
+      --blank:#4A3B10; --blank-ink:#FFE7A0;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC",system-ui,sans-serif;
+    font-size:18px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:36px 16px 0}
+  .back{display:inline-block;font-size:15px;color:var(--accent);text-decoration:none;margin-bottom:28px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 28px;letter-spacing:-.01em;text-wrap:balance}
+  p{margin:0 0 14px;color:var(--ink-2)}
+  .lead{font-size:21px;font-weight:700;line-height:1.6;color:var(--ink);margin-bottom:18px}
+  .steps{list-style:none;margin:24px 0 0;padding:0}
+  .steps li{position:relative;padding-left:40px;margin-bottom:16px;color:var(--ink-2)}
+  .steps strong{color:var(--ink)}
+  .step-number{
+    position:absolute;left:0;top:3px;width:28px;height:28px;display:grid;place-items:center;
+    border:1px solid var(--accent);border-radius:50%;color:var(--accent);font-weight:700;font-size:14px;line-height:1;
+  }
+  .copy-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:12px}
+  .copy{
+    min-height:44px;border:0;border-radius:10px;padding:8px 16px;cursor:pointer;
+    font:inherit;font-size:16px;font-weight:700;color:var(--paper);background:var(--accent);
+  }
+  .copy:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  .copy-status{font-size:15px;color:var(--muted)}
+  .closing{
+    border-left:4px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;
+    padding:14px 16px;margin:28px 0 0;
+  }
+  .vjoin{
+    max-width:760px;width:calc(100% - 32px);margin:40px auto 32px;padding:24px 22px;
+    border-radius:18px;border:2px solid var(--accent);background:var(--accent-soft);color:var(--ink);
+  }
+  .vjoin h2{margin:0 0 8px;font-size:22px;line-height:1.35}
+  .vjoin p{margin:0 0 16px;font-size:16px;line-height:1.7}
+  .vjoin a{
+    display:inline-block;padding:13px 24px;border-radius:999px;background:var(--accent);
+    color:var(--paper);font-size:17px;font-weight:700;text-decoration:none;
+  }
+  .vjoin a:hover{filter:brightness(.92)}
+  @media print{
+    .vjoin,.back,.copy-row{display:none}
+  }
+  .prep{margin-top:28px}
+  .prep h2{font-size:22px;line-height:1.4;margin:0 0 12px}
+  .prep .steps{margin-top:0}
+  .prompt{
+    margin:0;padding:16px;background:var(--accent-soft);border-radius:12px;
+    font-size:17px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .prompt .blank{background:var(--blank);color:var(--blank-ink);border-radius:4px}
+
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../">← 回 Vivian 首頁</a>
+  <h1>孩子寫作業拖拖拉拉？<br>做一頁「計時＋打勾」</h1>
+
+  <p class="lead">上面倒數計時，下面今天的任務，做完一項自己點一下打勾。</p>
+  <p>用免費的 Gemini，貼一段話就做得出來。重點不是時間，是讓孩子看得到「我在這段時間做了幾項」。</p>
+
+  <section class="prep">
+    <h2>怎麼做</h2>
+    <ol class="steps" role="list">
+      <li><span class="step-number" aria-hidden="true">1</span> 打開 Gemini（Google 的 AI，手機下載 Gemini App，或電腦打開 gemini.google.com），用 Gmail 登入。<strong>沒用過也沒關係</strong>，它就是一個可以打字聊天的 AI。</li>
+      <li><span class="step-number" aria-hidden="true">2</span> 貼上下面這段話。黃色的地方換成你家的。</li>
+      <li><span class="step-number" aria-hidden="true">3</span> 等一分鐘，它會做出一個可以點的頁面。<strong>媽媽先自己點一遍</strong>：計時會不會動、打勾會不會變綠，都對了再給孩子用。</li>
+    </ol>
+  </section>
+
+  <blockquote class="prompt" id="prompt">幫我做成一個可以點的網頁，給我<span class="blank">＿</span>年級的孩子寫作業用：
+上面是一個大大的倒數計時器，可以自己設定幾分鐘，有開始、暫停、加 5 分鐘。
+下面是今天的任務清單：<span class="blank">＿＿、＿＿、＿＿</span>。我可以自己加任務、刪任務。
+孩子每做完一項，自己點一下就打勾，打勾的變綠色。
+計時器下面顯示『這一段做完幾項』。
+字要大、顏色柔和，平板上好按。</blockquote>
+  <div class="copy-row">
+    <button class="copy" type="button" aria-controls="prompt">複製這段</button>
+    <span class="copy-status" role="status"></span>
+  </div>
+
+  <section class="prep">
+    <h2>用的時候</h2>
+    <p>讓孩子<strong>自己設定</strong>這一段要幾分鐘、自己按開始、自己打勾。大人不用在旁邊盯時間。</p>
+  </section>
+
+  <section class="prep">
+    <h2>想改的地方</h2>
+    <ul>
+      <li>哪裡不好用，直接跟 Gemini 說要改哪裡，例如「打勾的時候加一點聲音」「任務字再大一點」。</li>
+      <li>每天固定要做的任務，直接寫進那段話裡。</li>
+      <li>重新打開時打勾會歸零，剛好當成新的一天、新的一段。</li>
+      <li>孩子的名字、學校不用給 AI。</li>
+    </ul>
+  </section>
+
+  <p class="closing">先做一段就好。做出來長怎樣、哪裡怪怪的，截圖到 IG 或 Threads @vivienne.lu.ww 私訊我，我們一起看。</p>
+</main>
+<footer class="vjoin" id="book" aria-label="小班預約">
+<style>
+.vjoin .vj-tag{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.04em;opacity:.85}
+.vjoin .vj-form{display:grid;gap:12px;margin:4px 0 0}
+.vjoin .vj-form[hidden],.vjoin .vj-thanks[hidden]{display:none}
+.vjoin .vj-form label{display:grid;gap:6px;font-size:15px;font-weight:700}
+.vjoin .vj-form input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid rgba(0,0,0,.25);border-radius:12px;background:#fff;color:#16130E;font-size:16px;font-family:inherit}
+.vjoin .vj-form button{justify-self:start;padding:14px 28px;border:0;border-radius:999px;background:var(--accent,#7A4A1E);color:#fff;font-size:18px;font-weight:700;font-family:inherit;cursor:pointer}
+.vjoin .vj-form button:hover{filter:brightness(.92)}
+.vjoin .vj-small{margin:0;font-size:14px;opacity:.85}
+.vjoin .vj-small a{display:inline;padding:0;border-radius:0;background:none;color:inherit;font-size:inherit;font-weight:400;text-decoration:underline}
+.vjoin .vj-thanks{margin:4px 0 0;font-size:17px;font-weight:700}
+@media (prefers-color-scheme:dark){.vjoin .vj-form button{color:#111}.vjoin .vj-small a{color:inherit}}
+</style>
+  <p class="vj-tag">小班預約｜現在就可以約</p>
+  <h2>想有人陪你，把這一頁做一次？</h2>
+  <p>約 90 分鐘，2–4 人小班，一個人也可以約；線上或面對面（台中）都可以。當場把工具裝好，用你家孩子真的作業、或你最想解決的一件事，把這一頁的做法做出第一版，回家接著用。媽媽先會，再教孩子。</p>
+  <form class="vj-form" action="https://docs.google.com/forms/d/e/1FAIpQLScTqZ-fMZVHgCwm4c8NxebUkkRRVwpWT2S_XHYTEy70RByNzA/formResponse" method="POST" target="vj-sink">
+    <label>怎麼稱呼你<input name="entry.1313313395" autocomplete="name" required></label>
+    <label>怎麼聯絡你（LINE ID、Email 或 IG）<input name="entry.1397604744" required></label>
+    <input type="hidden" name="entry.532689738" class="vj-src">
+    <button type="submit">預約小班 →</button>
+    <p class="vj-small">送出後我會聯絡你約時間，只有我看得到。想先看費用和怎麼進行：<a href="https://viviennelu712.github.io/#join">看這裡</a></p>
+  </form>
+  <p class="vj-thanks" hidden>收到了，謝謝你。我會用你留的方式聯絡你，約時間。</p>
+  <iframe name="vj-sink" title="預約送出" hidden></iframe>
+<script>
+(function(){var f=document.querySelector('.vjoin .vj-form');if(!f)return;
+f.querySelector('.vj-src').value=location.pathname;
+f.addEventListener('submit',function(){setTimeout(function(){f.hidden=true;document.querySelector('.vjoin .vj-thanks').hidden=false;},600);});})();
+</script>
+</footer>
+<script>
+  const copyButton = document.querySelector('.copy');
+  const copyStatus = document.querySelector('.copy-status');
+  const copyTarget = document.getElementById(copyButton.getAttribute('aria-controls'));
+
+  copyButton.addEventListener('click', async () => {
+    const text = copyTarget.matches('ol')
+      ? Array.from(copyTarget.children, step => step.textContent.trim()).join('\n')
+      : copyTarget.textContent.trim();
+
+    if (navigator.clipboard) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copyStatus.textContent = '已複製';
+        return;
+      } catch (error) {
+        // 剪貼簿無法寫入時，改選取頁面上原有的文字。
+      }
+    }
+
+    const range = document.createRange();
+    range.selectNodeContents(copyTarget);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyStatus.textContent = '已選取文字，可手動複製';
+  });
+</script>
+</body>
+</html>
