@@ -101,7 +101,31 @@
   .tier .book-form{margin-top:14px}
   .tier .book-form input{background:var(--card)}
   .book-thanks{margin:14px 0 0;color:var(--ink-2)}
-  @media (max-width:560px){ .join{padding:26px 20px} .tier{padding:18px 16px} }
+  /* 分享會報名（2027-01-19）新增 */
+  .tier-talk{margin-bottom:28px;scroll-margin-top:20px}
+  .talk-top{display:block;margin:26px 0 20px;padding:18px 22px;background:var(--card);border:2px solid var(--accent);border-radius:16px;color:inherit;text-decoration:none;max-width:560px}
+  .talk-top span{display:block;font-size:15px;font-weight:700;color:var(--gold)}
+  .talk-top b{display:block;margin:4px 0 6px;font-family:var(--serif);font-weight:600;font-size:21px;line-height:1.5}
+  .talk-top i{font-style:normal;font-weight:700;color:var(--accent)}
+  .talk-top:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  .tier .when{color:var(--ink);font-weight:700}
+  .tier .book-form textarea{background:var(--card);min-height:124px;line-height:1.6}
+  .hint{font-size:14px;font-weight:400;color:var(--muted)}
+  .pick{margin:0;padding:0;border:0;min-width:0}
+  .pick legend{padding:0;margin-bottom:6px;font-size:15px;font-weight:500}
+  .pick-row{display:flex;flex-wrap:wrap;gap:10px}
+  .pick-row label{flex-direction:row;align-items:center;gap:8px;padding:9px 16px;background:var(--card);
+    border:1px solid var(--rule);border-radius:10px;font-size:16px;font-weight:400;cursor:pointer}
+  .pick-row input{width:18px;height:18px;margin:0;padding:0;flex:0 0 auto;accent-color:var(--accent)}
+  .pick-row label:has(input:checked){border-color:var(--accent)}
+  .talk-thanks{margin:14px 0 0;color:var(--ink-2)}
+  .talk-thanks p{margin:0 0 8px}
+  .talk-thanks p:last-child{margin-bottom:0}
+  .talk-thanks .todo{color:var(--gold);font-weight:700}
+  .cal{display:inline-block;margin:4px 0;padding:10px 18px;border:1px solid var(--accent);border-radius:12px;
+    font-weight:700;text-decoration:none}
+  @media (max-width:560px){ .join{padding:26px 20px} .tier{padding:18px 16px}
+    .pick-row label{flex:1 1 auto;justify-content:center;padding:9px 8px;white-space:nowrap} }
 
   footer{padding-top:28px;border-top:1px solid var(--rule);color:var(--ink-2)}
   footer p{margin:0}
@@ -126,6 +150,7 @@
       <p class="who">Vivian｜一個用 AI 陪孩子學習的媽媽</p>
       <h1>沒有技術背景的媽媽，<br>和 AI 一起，<span class="nw">把孩子的學習</span><span class="nw">理出一套系統</span></h1>
       <p class="lede">這裡放我實際做出來、家裡真的在用的東西。都可以直接打開，不用註冊。</p>
+      <a class="talk-top" href="#talk"><span>1 月 19 日（二）中午｜免費線上分享會</span><b>看我當場用一句話，請 AI 做出一個小工具</b><i>報名，順便告訴我你想做什麼 →</i></a>
       <a class="jump" href="#join">想跟我一起，把這套做進你家 ↓</a>
     </div>
     <div class="photo"><img src="./portrait.jpg" alt="Vivian 在家裡書櫃前的照片" width="640" height="640"></div>
@@ -227,6 +252,47 @@
     <h2>想跟我一起，把這套做進你家</h2>
     <p class="sub">我在陪身邊的媽媽，一起把 AI 用進每天的生活和孩子的學習裡。還沒開始用的，先約一次小班；已經在用、想把它變成一套的，陪跑正在籌備，可以先登記。</p>
 
+    <!-- 分享會報名（2027-01-19）開始 -->
+    <div class="tier tier-talk" id="talk">
+      <p class="tier-label">免費線上分享會</p>
+      <h3>看我當場用一句話，請 AI 做出一個小工具</h3>
+      <p><span class="when"><span class="nw">1 月 19 日（星期二）</span><span class="nw">中午 12:30–13:30</span></span>，線上，不用付費。<br>媽媽、老師，或手上有一件事想交給 AI 的人，都可以來。</p>
+      <p>這一小時，我會從報名的人寫的事情裡挑一件，當場用一句話請 AI 做出一個小工具，再改到能用。我自己是從陪孩子學習開始的；老師備課、自己工作上的事，是同一個做法。不用先會什麼，手機或電腦能上網就可以。</p>
+      <form class="book-form" id="talk-form" action="https://docs.google.com/forms/d/e/1FAIpQLScTqZ-fMZVHgCwm4c8NxebUkkRRVwpWT2S_XHYTEy70RByNzA/formResponse" method="POST" target="talk-sink">
+        <label>怎麼稱呼你<input name="entry.1313313395" autocomplete="name" required></label>
+        <label>怎麼聯絡你（LINE ID、Email 或 IG）<input name="entry.1397604744" required></label>
+        <label>你最想請 AI 幫你做的一件事（選填）<textarea name="entry.321371295" placeholder="例如：孩子生字考了又錯；班上的考卷想出練習題；每週要做的報表"></textarea><span class="hint">孩子的、班上的、工作上的都可以。我會從裡面挑一題，當天現場做。</span></label>
+        <fieldset class="pick">
+          <legend>你是（選填）</legend>
+          <div class="pick-row">
+            <label><input type="radio" name="entry.2034963409" value="家長">家長</label>
+            <label><input type="radio" name="entry.2034963409" value="老師">老師</label>
+            <label><input type="radio" name="entry.2034963409" value="其他">其他</label>
+          </div>
+        </fieldset>
+        <fieldset class="pick">
+          <legend>你從哪裡看到的（選填）</legend>
+          <div class="pick-row" id="talk-from">
+            <label><input type="radio" value="IG">IG</label>
+            <label><input type="radio" value="Threads">Threads</label>
+            <label><input type="radio" value="臉書">臉書</label>
+            <label><input type="radio" value="YouTube">YouTube</label>
+            <label><input type="radio" value="朋友說的">朋友說的</label>
+          </div>
+        </fieldset>
+        <!-- 從哪裡看到的：不另加表單題目，選了就接在「從哪一頁來」後面 -->
+        <input type="hidden" id="talk-src" name="entry.532689738" value="分享會 2027-01-19">
+        <button class="send" type="submit">報名分享會 →</button>
+      </form>
+      <div class="talk-thanks" id="talk-thanks" hidden tabindex="-1">
+        <p><b>報名好了，謝謝你。</b></p>
+        <p>1 月 19 日中午 12:30，點這裡進來：<a href="https://meet.google.com/yhg-xzpf-gfr">meet.google.com/yhg-xzpf-gfr</a></p>
+        <p><a class="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Vivian%20%E5%85%8D%E8%B2%BB%E7%B7%9A%E4%B8%8A%E5%88%86%E4%BA%AB%E6%9C%83&amp;dates=20270119T123000%2F20270119T133000&amp;ctz=Asia%2FTaipei&amp;details=%E7%9C%8B%E6%88%91%E7%95%B6%E5%A0%B4%E7%94%A8%E4%B8%80%E5%8F%A5%E8%A9%B1%EF%BC%8C%E8%AB%8B%20AI%20%E5%81%9A%E5%87%BA%E4%B8%80%E5%80%8B%E5%B0%8F%E5%B7%A5%E5%85%B7%E3%80%82%0A%E4%B8%AD%E5%8D%88%2012%3A30%20%E9%96%8B%E5%A7%8B%EF%BC%8C%E9%BB%9E%E9%80%99%E8%A3%A1%E9%80%B2%E4%BE%86%EF%BC%9Ahttps%3A%2F%2Fmeet.google.com%2Fyhg-xzpf-gfr&amp;location=%E7%B7%9A%E4%B8%8A" target="_blank" rel="noopener">加到我的行事曆</a></p>
+      </div>
+      <iframe name="talk-sink" title="報名送出" hidden></iframe>
+    </div>
+    <!-- 分享會報名（2027-01-19）結束 -->
+
     <div class="tier">
       <p class="tier-label">第一步｜現在就可以約</p>
       <h3>小班：用你家一件真的事，做出第一版</h3>
@@ -286,9 +352,22 @@
 </div>
 <script>
   // 登記表單：送到 Google 表單（資料只進 Vivian 的帳號），送出後換成感謝訊息
+  document.querySelectorAll("#talk-from input").forEach(function (x) { x.addEventListener("change", function () {
+    document.querySelectorAll("#talk-from input").forEach(function (y) { y.checked = y === x; });
+    document.getElementById("talk-src").value = "分享會 2027-01-19｜" + x.value; }); });
   document.getElementById("book-form").addEventListener("submit", function () {
     var form = this;
     setTimeout(function () { form.hidden = true; document.getElementById("book-thanks").hidden = false; }, 600);
+  });
+  // 分享會報名：送到表單，同一頁顯示會議連結
+  document.getElementById("talk-form").addEventListener("submit", function () {
+    var form = this;
+    setTimeout(function () {
+      form.hidden = true;
+      var ok = document.getElementById("talk-thanks");
+      ok.hidden = false; ok.focus({preventScroll:true});
+      ok.scrollIntoView({block:"nearest"});
+    }, 600);
   });
   document.getElementById("join-form").addEventListener("submit", function () {
     var form = this;
